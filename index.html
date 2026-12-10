@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adel Awad Alasmari | Senior Network & Infrastructure Engineer</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Readex Pro, Cairo, Tajawal, JetBrains Mono, Fira Code, Plus Jakarta Sans, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Readex+Pro:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cyber: {
+              bg: '#08090e',
+              card: '#0f121d',
+              border: '#1e2640',
+              teal: '#00f2fe',
+              blue: '#4facfe',
+              green: '#10b981',
+              pink: '#f43f5e',
+              amber: '#f59e0b',
+              purple: '#a855f7',
+              muted: '#64748b'
+            }
+          },
+          fontFamily: {
+            mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            arabic: ['"Readex Pro"', 'Cairo', 'Tajawal', 'sans-serif']
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            glow: {
+              '0%': { boxShadow: '0 0 5px rgba(0, 242, 254, 0.2), 0 0 10px rgba(0, 242, 254, 0.1)' },
+              '100%': { boxShadow: '0 0 20px rgba(0, 242, 254, 0.6), 0 0 30px rgba(0, 242, 254, 0.3)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Dynamic Font Preset Classes */
+    body.font-preset-cyberpunk {
+      font-family: 'Plus Jakarta Sans', 'Readex Pro', sans-serif;
+    }
+    body.font-preset-cyberpunk .font-mono,
+    body.font-preset-cyberpunk code,
+    body.font-preset-cyberpunk pre,
+    body.font-preset-cyberpunk .tech-tag {
+      font-family: 'JetBrains Mono', monospace !important;
+    }
+
+    body.font-preset-modern {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+    body.font-preset-modern .font-mono,
+    body.font-preset-modern code,
+    body.font-preset-modern pre,
+    body.font-preset-modern .tech-tag {
+      font-family: 'Fira Code', monospace !important;
+    }
+
+    body.font-preset-classic {
+      font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
+    }
+    body.font-preset-classic .font-mono,
+    body.font-preset-classic code,
+    body.font-preset-classic pre,
+    body.font-preset-classic .tech-tag {
+      font-family: 'JetBrains Mono', monospace !important;
+    }
+
+    /* RTL & LTR Typography adjustments */
+    html[dir="rtl"] body.font-preset-cyberpunk {
+      font-family: 'Readex Pro', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: normal;
+    }
+    html[dir="rtl"] body.font-preset-modern {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      letter-spacing: normal;
+    }
+    html[dir="rtl"] body.font-preset-classic {
+      font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: normal;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08090e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2640;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f2fe;
+    }
+
+    /* Grid Background Pattern */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(30, 38, 64, 0.3) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 38, 64, 0.3) 1px, transparent 1px);
+    }
+
+    /* Scanline Effect */
+    .scanline {
+      position: relative;
+      overflow: hidden;
+    }
+    .scanline::before {
+      content: " ";
+      display: block;
+      position: absolute;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+      background-size: 100% 4px;
+      z-index: 10;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    /* Typing Cursor Animation */
+    .cursor-blink::after {
+      content: '|';
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Terminal Matrix Canvas Overlay */
+    #matrix-canvas {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0.15;
+    }
+  </style>
+</head>
+<body class="font-preset-cyberpunk bg-cyber-bg text-gray-200 antialiased min-h-screen flex flex-col justify-between selection:bg-cyber-teal selection:text-black bg-grid-pattern">
+
+  <!-- Matrix Background Canvas -->
+  <canvas id="matrix-canvas"></canvas>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-cyber-bg/80 border-b border-cyber-border/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      
+      <!-- Logo / System Status -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="w-3 h-3 rounded-full bg-cyber-green animate-pulse-slow shadow-[0_0_10px_#10b981]"></div>
+        <span class="font-bold text-lg text-white group-hover:text-cyber-teal transition-colors tracking-tight font-mono" dir="ltr">
+          ADEL<span class="text-cyber-teal">.SEC</span>
+        </span>
+        <span class="text-xs px-2 py-0.5 rounded bg-cyber-card border border-cyber-border text-cyber-green hidden xl:inline-block font-mono" dir="ltr">
+          $ status: <span class="data-lang" data-en="ONLINE" data-ar="متصل">ONLINE</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-3 xl:gap-4 text-sm font-medium">
+        <a href="#about" class="hover:text-cyber-teal transition-colors py-1 text-gray-400 hover:text-white data-lang font-mono text-xs" data-en="// 01. About" data-ar="// 01. الملخص">// 01. About</a>
+        <a href="#experience" class="hover:text-cyber-teal transition-colors py-1 text-gray-400 hover:text-white data-lang font-mono text-xs" data-en="// 02. Experience" data-ar="// 02. الخبرات">// 02. Experience</a>
+        <a href="#skills" class="hover:text-cyber-teal transition-colors py-1 text-gray-400 hover:text-white data-lang font-mono text-xs" data-en="// 03. Stack" data-ar="// 03. الحزمة">// 03. Stack</a>
+        <a href="#certifications" class="hover:text-cyber-teal transition-colors py-1 text-gray-400 hover:text-white data-lang font-mono text-xs" data-en="// 04. Certs" data-ar="// 04. الشهادات">// 04. Certs</a>
+        <a href="#initiatives" class="hover:text-cyber-teal transition-colors py-1 text-gray-400 hover:text-white data-lang font-mono text-xs" data-en="// 05. Initiatives" data-ar="// 05. المبادرات">// 05. Initiatives</a>
+        <a href="#volunteering" class="hover:text-cyber-teal transition-colors py-1 text-gray-400 hover:text-white data-lang font-mono text-xs" data-en="// 06. Volunteering" data-ar="// 06. التطوع">// 06. Volunteering</a>
+        <a href="#terminal" class="hover:text-cyber-teal transition-colors py-1 text-gray-400 hover:text-white data-lang font-mono text-xs" data-en="// 07. CLI" data-ar="// 07. الموجه">// 07. CLI</a>
+        <a href="#contact" class="hover:text-cyber-teal transition-colors py-1 text-gray-400 hover:text-white data-lang font-mono text-xs" data-en="// 08. Contact" data-ar="// 08. التواصل">// 08. Contact</a>
+      </nav>
+
+      <!-- Font Style Customizer & Language Controls -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        
+        <!-- Interactive Font Family Selector -->
+        <div class="relative group">
+          <button id="font-selector-btn" class="px-2.5 py-1 text-xs rounded border border-cyber-border bg-cyber-card hover:border-cyber-teal text-gray-300 hover:text-white transition-all flex items-center gap-1.5 font-mono">
+            <i data-lucide="type" class="w-3.5 h-3.5 text-cyber-teal"></i>
+            <span id="font-current-name" class="hidden sm:inline">Jakarta + JetBrains</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-cyber-muted"></i>
+          </button>
+          
+          <!-- Font Dropdown Menu -->
+          <div class="absolute ltr:right-0 rtl:left-0 mt-2 w-56 rounded-lg bg-cyber-card border border-cyber-border shadow-2xl p-2 hidden group-hover:block z-50 font-mono text-xs space-y-1 text-left" dir="ltr">
+            <div class="px-2 py-1 text-[10px] text-cyber-muted uppercase tracking-wider font-bold">Typography Preset</div>
+            
+            <button onclick="changeFontPreset('cyberpunk')" class="w-full text-left px-2.5 py-1.5 rounded hover:bg-cyber-border flex items-center justify-between text-white hover:text-cyber-teal transition-all">
+              <div>
+                <div class="font-bold">Jakarta + JetBrains</div>
+                <div class="text-[10px] text-cyber-muted">Modern Cyberpunk</div>
+              </div>
+              <span id="check-cyberpunk" class="text-cyber-teal">✓</span>
+            </button>
+
+            <button onclick="changeFontPreset('modern')" class="w-full text-left px-2.5 py-1.5 rounded hover:bg-cyber-border flex items-center justify-between text-gray-300 hover:text-cyber-teal transition-all">
+              <div>
+                <div class="font-bold">Inter + Fira Code</div>
+                <div class="text-[10px] text-cyber-muted">Sleek Tech</div>
+              </div>
+              <span id="check-modern" class="text-cyber-teal hidden">✓</span>
+            </button>
+
+            <button onclick="changeFontPreset('classic')" class="w-full text-left px-2.5 py-1.5 rounded hover:bg-cyber-border flex items-center justify-between text-gray-300 hover:text-cyber-teal transition-all">
+              <div>
+                <div class="font-bold">Tajawal + JetBrains</div>
+                <div class="text-[10px] text-cyber-muted">Clean Minimal</div>
+              </div>
+              <span id="check-classic" class="text-cyber-teal hidden">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Lang Toggle -->
+        <button id="lang-toggle" onclick="toggleLanguage()" class="px-2.5 py-1 text-xs rounded border border-cyber-border bg-cyber-card hover:border-cyber-teal text-gray-300 hover:text-white transition-all flex items-center gap-1.5 font-mono">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-cyber-teal"></i>
+          <span id="lang-label" class="font-bold">AR</span>
+        </button>
+
+        <!-- CV Button -->
+        <button onclick="downloadCV()" class="px-3 py-1.5 text-xs font-semibold rounded bg-gradient-to-r from-cyber-teal to-cyber-blue text-black hover:opacity-90 transition-all shadow-[0_0_15px_rgba(0,242,254,0.3)] flex items-center gap-1.5 font-mono">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="data-lang hidden sm:inline" data-en="GET RESUME" data-ar="السيرة الذاتية">GET RESUME</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-1.5 text-gray-400 hover:text-white">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden border-b border-cyber-border bg-cyber-bg px-4 py-3 flex flex-col gap-3 text-sm font-mono">
+      <a href="#about" onclick="toggleMobileMenu()" class="hover:text-cyber-teal data-lang" data-en="// 01. About" data-ar="// 01. الملخص">// 01. About</a>
+      <a href="#experience" onclick="toggleMobileMenu()" class="hover:text-cyber-teal data-lang" data-en="// 02. Experience" data-ar="// 02. الخبرات">// 02. Experience</a>
+      <a href="#skills" onclick="toggleMobileMenu()" class="hover:text-cyber-teal data-lang" data-en="// 03. Technical Stack" data-ar="// 03. الحزمة التقنية">// 03. Technical Stack</a>
+      <a href="#certifications" onclick="toggleMobileMenu()" class="hover:text-cyber-teal data-lang" data-en="// 04. Certifications" data-ar="// 04. الشهادات">// 04. Certifications</a>
+      <a href="#initiatives" onclick="toggleMobileMenu()" class="hover:text-cyber-teal data-lang" data-en="// 05. Initiatives" data-ar="// 05. المبادرات">// 05. Initiatives</a>
+      <a href="#volunteering" onclick="toggleMobileMenu()" class="hover:text-cyber-teal data-lang" data-en="// 06. Volunteering" data-ar="// 06. الأعمال التطوعية">// 06. Volunteering</a>
+      <a href="#terminal" onclick="toggleMobileMenu()" class="hover:text-cyber-teal data-lang" data-en="// 07. Terminal CLI" data-ar="// 07. موجه الأوامر">// 07. Terminal CLI</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="hover:text-cyber-teal data-lang" data-en="// 08. Contact" data-ar="// 08. التواصل">// 08. Contact</a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-24">
+
+    <!-- Hero Section -->
+    <section class="relative pt-6 sm:pt-12 pb-8 flex flex-col items-start gap-6">
+      
+      <!-- Command Prompt Tag -->
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-cyber-card border border-cyber-border text-xs sm:text-sm text-cyber-teal font-mono" dir="ltr">
+        <span class="text-cyber-green">adel@sec-infra:~$</span>
+        <span id="typing-text" class="cursor-blink font-semibold">whoami</span>
+      </div>
+
+      <!-- Main Headline -->
+      <div class="space-y-4">
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          <span class="data-lang" data-en="Adel Awad Alasmari" data-ar="عادل عوض الأسمري">Adel Awad Alasmari</span>
+          <span class="text-cyber-teal font-semibold text-2xl sm:text-3xl block sm:inline mt-2 sm:mt-0 sm:mx-2 font-mono" dir="ltr">[ADEL.SEC]</span>
+        </h1>
+        <h2 class="text-lg sm:text-2xl text-cyber-blue font-semibold leading-snug max-w-4xl data-lang" 
+            data-en="Senior Network & Infrastructure Engineer | Cybersecurity & Penetration Testing Specialist" 
+            data-ar="مهندس أول شبكات وبنية تحتية | متخصص أمن سيبراني واختبار اختراق">
+          Senior Network & Infrastructure Engineer | Cybersecurity & Penetration Testing Specialist
+        </h2>
+      </div>
+
+      <!-- Direct Coordinates Bar -->
+      <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-mono text-gray-300">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-cyber-card border border-cyber-border">
+          <i data-lucide="map-pin" class="w-4 h-4 text-cyber-pink"></i>
+          <span class="data-lang" data-en="Abha, Saudi Arabia" data-ar="أبها، المملكة العربية السعودية">Abha, Saudi Arabia</span>
+        </span>
+        <a href="tel:0501515131" dir="ltr" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-cyber-card border border-cyber-border hover:border-cyber-teal transition-colors">
+          <i data-lucide="phone" class="w-4 h-4 text-cyber-green"></i>
+          <span>0501515131</span>
+        </a>
+        <a href="mailto:eng.adelsec@gmail.com" dir="ltr" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-cyber-card border border-cyber-border hover:border-cyber-teal transition-colors">
+          <i data-lucide="mail" class="w-4 h-4 text-cyber-teal"></i>
+          <span>eng.adelsec@gmail.com</span>
+        </a>
+      </div>
+
+      <!-- Executive Summary -->
+      <p class="text-gray-300 text-base sm:text-lg max-w-4xl leading-relaxed data-lang font-normal"
+         data-en="Results-driven Senior Network and Infrastructure Engineer with over 10 years of experience in designing and engineering enterprise networks, administering cloud and on-premises servers, and implementing offensive and defensive cybersecurity standards. Proven track record in maximizing High Availability, minimizing system downtime, and hardening sensitive multi-branch environments."
+         data-ar="مهندس أول شبكات وبنية تحتية بخبرة تمتد لأكثر من عشر سنوات في تصميم وهندسة الشبكات المؤسسية، إدارة الخوادم السحابية والمحلية، وتطبيق معايير الأمن السيبراني الهجومي والدفاعي. سجل حافل في رفع استمرارية الأعمال (High Availability)، تقليص زمن التوقف (Downtime)، وتحصين البيئات الحساسة متعددة الفروع.">
+        Results-driven Senior Network and Infrastructure Engineer with over 10 years of experience in designing and engineering enterprise networks, administering cloud and on-premises servers, and implementing offensive and defensive cybersecurity standards. Proven track record in maximizing High Availability, minimizing system downtime, and hardening sensitive multi-branch environments.
+      </p>
+
+      <!-- Quick Metrics Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-4xl pt-2 font-mono">
+        <div class="p-4 rounded-lg bg-cyber-card/60 border border-cyber-border hover:border-cyber-teal/50 transition-all">
+          <div class="text-2xl sm:text-3xl font-extrabold text-white tracking-wide" dir="ltr">10+ YRS</div>
+          <div class="text-xs text-cyber-muted mt-1 data-lang" data-en="Enterprise IT & Infra" data-ar="خبرة هندسية وتقنية">Enterprise IT & Infra</div>
+        </div>
+        <div class="p-4 rounded-lg bg-cyber-card/60 border border-cyber-border hover:border-cyber-green/50 transition-all">
+          <div class="text-2xl sm:text-3xl font-extrabold text-cyber-green tracking-wide" dir="ltr">8 CERTS</div>
+          <div class="text-xs text-cyber-muted mt-1 data-lang" data-en="CEH, PenTest+, CySA+, OCA" data-ar="شهادات دولية معتمدة">CEH, PenTest+, CySA+, OCA</div>
+        </div>
+        <div class="p-4 rounded-lg bg-cyber-card/60 border border-cyber-border hover:border-cyber-blue/50 transition-all">
+          <div class="text-2xl sm:text-3xl font-extrabold text-cyber-blue tracking-wide" dir="ltr">8+ ROLES</div>
+          <div class="text-xs text-cyber-muted mt-1 data-lang" data-en="Community & Volunteering" data-ar="مبادرات وأعمال تطوعية">Community & Volunteering</div>
+        </div>
+        <div class="p-4 rounded-lg bg-cyber-card/60 border border-cyber-border hover:border-cyber-pink/50 transition-all">
+          <div class="text-2xl sm:text-3xl font-extrabold text-cyber-teal tracking-wide" dir="ltr">OWASP</div>
+          <div class="text-xs text-cyber-muted mt-1 data-lang" data-en="Dallas Chapter Member" data-ar="عضو نشط (OWASP)">Dallas Chapter Member</div>
+        </div>
+      </div>
+
+      <!-- Action CTA Buttons -->
+      <div class="flex flex-wrap gap-4 pt-4 font-mono">
+        <a href="#contact" class="px-5 py-2.5 rounded bg-cyber-teal text-black font-bold text-sm hover:bg-opacity-90 transition-all flex items-center gap-2 shadow-[0_0_15px_rgba(0,242,254,0.2)]">
+          <i data-lucide="terminal" class="w-4 h-4"></i>
+          <span class="data-lang" data-en="Initiate Contact" data-ar="تواصل معي الآن">Initiate Contact</span>
+        </a>
+        <a href="#certifications" class="px-5 py-2.5 rounded bg-cyber-card border border-cyber-border hover:border-cyber-blue text-white font-bold text-sm transition-all flex items-center gap-2">
+          <i data-lucide="award" class="w-4 h-4 text-cyber-blue"></i>
+          <span class="data-lang" data-en="View Certifications" data-ar="الشهادات والاعتمادات">View Certifications</span>
+        </a>
+        <a href="#volunteering" class="px-5 py-2.5 rounded bg-cyber-card border border-cyber-border hover:border-cyber-pink text-white font-bold text-sm transition-all flex items-center gap-2">
+          <i data-lucide="heart-handshake" class="w-4 h-4 text-cyber-pink"></i>
+          <span class="data-lang" data-en="Community & Volunteering" data-ar="الأعمال التطوعية">Community & Volunteering</span>
+        </a>
+        <a href="https://github.com/cy3del" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded bg-cyber-card border border-cyber-border hover:border-cyber-teal text-white font-bold text-sm transition-all flex items-center gap-2">
+          <i data-lucide="github" class="w-4 h-4 text-cyber-teal"></i>
+          <span dir="ltr">GitHub (@cy3del)</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 01. Executive Summary & Core Competencies -->
+    <section id="about" class="space-y-8 scroll-mt-20">
+      <div class="flex items-center gap-3 border-b border-cyber-border pb-3">
+        <i data-lucide="shield-check" class="w-6 h-6 text-cyber-teal"></i>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-wide data-lang" data-en="Core Competencies & Technical Skills" data-ar="الكفاءات الجوهرية والمهارات التقنية">Core Competencies & Technical Skills</h2>
+      </div>
+
+      <!-- Architectural Vision Box -->
+      <div class="p-6 sm:p-8 rounded-xl bg-cyber-card border border-cyber-border space-y-4">
+        <h3 class="text-lg font-bold text-cyber-teal flex items-center gap-2 font-mono">
+          <i data-lucide="cpu" class="w-4 h-4"></i>
+          <span class="data-lang" data-en="Architectural & Security Engineering Profile" data-ar="الملف الهندسي والأمني المتكامل">Architectural & Security Engineering Profile</span>
+        </h3>
+        <p class="text-gray-300 text-sm sm:text-base leading-relaxed data-lang"
+           data-en="Combines deep expertise in Routing & Switching, Windows Server/Active Directory administration, database development, and vulnerability assessment to build resilient, secure, and scalable IT infrastructures aligned with organizational operational goals."
+           data-ar="أجمع بين الخبرة العميقة في هندسة التوجيه والتبديل (Routing & Switching)، وإدارة الأنظمة (Windows Server/AD)، وتطوير قواعد البيانات، وتقييم الثغرات الأمنية لبناء بنى تحتية مرنة، آمنة، وقابلة للتوسع تتوافق مع الأهداف التشغيلية للمؤسسات.">
+          Combines deep expertise in Routing & Switching, Windows Server/Active Directory administration, database development, and vulnerability assessment to build resilient, secure, and scalable IT infrastructures aligned with organizational operational goals.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-2 text-xs font-mono" dir="ltr">
+          <span class="px-2.5 py-1 rounded bg-cyber-border/50 text-cyber-teal">#HighAvailability</span>
+          <span class="px-2.5 py-1 rounded bg-cyber-border/50 text-cyber-green">#OffensiveSecurity</span>
+          <span class="px-2.5 py-1 rounded bg-cyber-border/50 text-cyber-blue">#EnterpriseNetworking</span>
+          <span class="px-2.5 py-1 rounded bg-cyber-border/50 text-purple-400">#ZeroDowntime</span>
+          <span class="px-2.5 py-1 rounded bg-cyber-border/50 text-cyber-pink">#SystemHardening</span>
+        </div>
+      </div>
+
+      <!-- 6 Core Competencies Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <!-- Competency 1 -->
+        <div class="p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-teal transition-all space-y-2.5">
+          <div class="flex items-center gap-2.5 text-cyber-teal font-bold text-base">
+            <i data-lucide="network" class="w-5 h-5 shrink-0"></i>
+            <span class="data-lang" data-en="Advanced Network Engineering" data-ar="هندسة الشبكات المتقدمة">Advanced Network Engineering</span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed data-lang"
+             data-en="Designing and managing enterprise networks (LAN / WAN / SD-WAN), Routing & Switching protocols, and secure branch connectivity via IPsec / SSL VPN tunnels."
+             data-ar="تصميم وإدارة شبكات المؤسسات (LAN / WAN / SD-WAN)، بروتوكولات التوجيه والتبديل (Routing & Switching)، وربط الفروع الآمن عبر أنفاق (IPsec / SSL VPN).">
+            Designing and managing enterprise networks (LAN / WAN / SD-WAN), Routing & Switching protocols, and secure branch connectivity via IPsec / SSL VPN tunnels.
+          </p>
+        </div>
+
+        <!-- Competency 2 -->
+        <div class="p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-pink transition-all space-y-2.5">
+          <div class="flex items-center gap-2.5 text-cyber-pink font-bold text-base">
+            <i data-lucide="shield-alert" class="w-5 h-5 shrink-0"></i>
+            <span class="data-lang" data-en="Network Security & Firewalls" data-ar="أمن الشبكات والجدران النارية">Network Security & Firewalls</span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed data-lang"
+             data-en="Configuring and administering advanced security solutions (Fortinet FortiGate, Cisco, MikroTik), and enforcing Network Segmentation and Access Control policies."
+             data-ar="تهيئة وإدارة حلول الحماية المتقدمة من (Fortinet FortiGate, Cisco, MikroTik)، وتطبيق سياسات التجزئة الشبكية (Network Segmentation) والتحكم في الوصول.">
+            Configuring and administering advanced security solutions (Fortinet FortiGate, Cisco, MikroTik), and enforcing Network Segmentation and Access Control policies.
+          </p>
+        </div>
+
+        <!-- Competency 3 -->
+        <div class="p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-blue transition-all space-y-2.5">
+          <div class="flex items-center gap-2.5 text-cyber-blue font-bold text-base">
+            <i data-lucide="server" class="w-5 h-5 shrink-0"></i>
+            <span class="data-lang" data-en="Server & Identity Administration" data-ar="إدارة الخوادم والهويات">Server & Identity Administration</span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed data-lang"
+             data-en="Managing Windows Server environments, Active Directory (AD), Group Policy Objects (GPO), and enforcing access permissions based on the Principle of Least Privilege."
+             data-ar="إدارة بيئات (Windows Server)، خدمات الدليل النشط (Active Directory)، سياسات المجموعة (GPO)، وإدارة صلاحيات الوصول وفق مبدأ الأقل امتيازاً (Least Privilege).">
+            Managing Windows Server environments, Active Directory (AD), Group Policy Objects (GPO), and enforcing access permissions based on the Principle of Least Privilege.
+          </p>
+        </div>
+
+        <!-- Competency 4 -->
+        <div class="p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-green transition-all space-y-2.5">
+          <div class="flex items-center gap-2.5 text-cyber-green font-bold text-base">
+            <i data-lucide="bug" class="w-5 h-5 shrink-0"></i>
+            <span class="data-lang" data-en="Cybersecurity & Penetration Testing" data-ar="الأمن السيبراني واختبار الاختراق">Cybersecurity & Penetration Testing</span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed data-lang"
+             data-en="Vulnerability Assessment, System Hardening, and Web Application Security analysis."
+             data-ar="تقييم الثغرات (Vulnerability Assessment)، تحصين الأنظمة (System Hardening)، وتحليل أمان تطبيقات الويب (Web Application Security).">
+            Vulnerability Assessment, System Hardening, and Web Application Security analysis.
+          </p>
+        </div>
+
+        <!-- Competency 5 -->
+        <div class="p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-purple-400 transition-all space-y-2.5">
+          <div class="flex items-center gap-2.5 text-purple-400 font-bold text-base">
+            <i data-lucide="cloud" class="w-5 h-5 shrink-0"></i>
+            <span class="data-lang" data-en="Cloud Computing & Business Continuity" data-ar="الحوسبة السحابية واستمرارية الأعمال">Cloud Computing & Business Continuity</span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed data-lang"
+             data-en="Administering Microsoft 365 Enterprise environments, designing Backup & Disaster Recovery plans, and ensuring system reliability."
+             data-ar="إدارة بيئات (Microsoft 365 Enterprise)، تصميم خطط النسخ الاحتياطي والتعافي من الكوارث (Backup & Disaster Recovery)، وضمان موثوقية الأنظمة.">
+            Administering Microsoft 365 Enterprise environments, designing Backup & Disaster Recovery plans, and ensuring system reliability.
+          </p>
+        </div>
+
+        <!-- Competency 6 -->
+        <div class="p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-amber-400 transition-all space-y-2.5">
+          <div class="flex items-center gap-2.5 text-amber-400 font-bold text-base">
+            <i data-lucide="database" class="w-5 h-5 shrink-0"></i>
+            <span class="data-lang" data-en="Database Development & IT Governance" data-ar="تطوير قواعد البيانات وحوكمة تقنية المعلومات">Database Development & IT Governance</span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed data-lang"
+             data-en="Developing and managing Oracle databases (Oracle DB & 6i), implementing the ITIL 4 framework for Incident Management and Service Level Agreements (SLAs), and managing VoIP and CCTV security systems."
+             data-ar="تطوير وإدارة قواعد بيانات أوراكل (Oracle DB & 6i)، وتطبيق إطار عمل (ITIL 4) لإدارة الحوادث واتفاقيات مستوى الخدمة (SLA)، بالإضافة إلى إدارة أنظمة (VoIP) والمراقبة الأمنية (CCTV).">
+            Developing and managing Oracle databases (Oracle DB & 6i), implementing the ITIL 4 framework for Incident Management and Service Level Agreements (SLAs), and managing VoIP and CCTV security systems.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 02. Professional Experience Timeline -->
+    <section id="experience" class="space-y-8 scroll-mt-20">
+      <div class="flex items-center gap-3 border-b border-cyber-border pb-3">
+        <i data-lucide="briefcase" class="w-6 h-6 text-cyber-blue"></i>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-wide data-lang" data-en="Professional Experience" data-ar="الخبرات العملية">Professional Experience</h2>
+      </div>
+
+      <div class="space-y-6 relative before:absolute before:inset-0 rtl:before:right-3 rtl:md:before:right-4 ltr:before:left-3 ltr:md:before:left-4 before:w-0.5 before:bg-cyber-border">
+        
+        <!-- Role 1: Afaq Saher Contracting Est. — Khamis Mushait Municipality -->
+        <div class="relative rtl:pr-8 rtl:md:pr-10 ltr:pl-8 ltr:md:pl-10 group">
+          <div class="absolute rtl:right-1.5 rtl:md:right-2 ltr:left-1.5 ltr:md:left-2 top-2 w-3 h-3 rounded-full bg-cyber-teal shadow-[0_0_8px_#00f2fe] group-hover:scale-125 transition-transform"></div>
+          <div class="p-6 sm:p-8 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-teal/50 transition-all space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyber-border pb-3">
+              <div>
+                <h3 class="text-xl font-bold text-white data-lang" data-en="Network & IT Infrastructure Engineer" data-ar="مهندس شبكات وبنية تحتية لتقنية المعلومات">Network & IT Infrastructure Engineer</h3>
+                <p class="text-sm text-cyber-teal font-semibold mt-0.5 data-lang" data-en="Afaq Saher Contracting Est. — Khamis Mushait Municipality (Digital Transformation & IT Dept.) • Saudi Arabia" data-ar="مؤسسة أفق ساهر للمقاولات — بلدية خميس مشيط (إدارة التحول الرقمي وتقنية المعلومات) • المملكة العربية السعودية">Afaq Saher Contracting Est. — Khamis Mushait Municipality (Digital Transformation & IT Dept.) • Saudi Arabia</p>
+              </div>
+              <span class="text-xs px-3 py-1 rounded bg-cyber-teal/10 text-cyber-teal border border-cyber-teal/30 w-fit font-mono font-bold" dir="ltr">2024 – 2026</span>
+            </div>
+
+            <ul class="space-y-2.5 text-sm sm:text-base text-gray-300 leading-relaxed list-disc rtl:pr-5 ltr:pl-5 marker:text-cyber-teal">
+              <li class="data-lang" 
+                  data-en="Network Engineering & Connectivity: Designed and operated network infrastructure across multiple branches, establishing encrypted Site-to-Site VPN tunnels to ensure secure and stable communication between branches and headquarters."
+                  data-ar="هندسة وربط الشبكات: تصميم وتشغيل البنية التحتية للشبكات عبر فروع متعددة، وبناء أنفاق (Site-to-Site VPN) مشفرة لضمان اتصال آمن ومستقر بين الفروع والمقر الرئيسي.">
+                <strong class="text-white">Network Engineering & Connectivity:</strong> Designed and operated network infrastructure across multiple branches, establishing encrypted Site-to-Site VPN tunnels to ensure secure and stable communication between branches and headquarters.
+              </li>
+              <li class="data-lang"
+                  data-en="Operational Continuity & Monitoring: Minimized system downtime by deploying Proactive Monitoring systems and performing root-cause analysis and resolution of network bottlenecks."
+                  data-ar="استمرارية التشغيل والمراقبة: تقليص معدلات توقف الأنظمة عبر تفعيل أنظمة المراقبة الاستباقية (Proactive Monitoring)، وتحليل الاختناقات الشبكية ومعالجتها جذرياً.">
+                <strong class="text-white">Operational Continuity & Monitoring:</strong> Minimized system downtime by deploying Proactive Monitoring systems and performing root-cause analysis and resolution of network bottlenecks.
+              </li>
+              <li class="data-lang"
+                  data-en="Server & Security Administration: Oversaw Windows Server and Active Directory environments, enforcing security policies via GPO to strengthen endpoint protection and identity governance."
+                  data-ar="إدارة الخوادم والأمان: الإشراف الكامل على بيئة (Windows Server) و(Active Directory)، وتطبيق سياسات الأمان عبر (GPO) لتعزيز حماية نقاط النهاية والتحكم في الهويات.">
+                <strong class="text-white">Server & Security Administration:</strong> Oversaw Windows Server and Active Directory environments, enforcing security policies via GPO to strengthen endpoint protection and identity governance.
+              </li>
+              <li class="data-lang"
+                  data-en="Cloud & Operational Systems Management: Administered the Microsoft 365 ecosystem and ensured uninterrupted operation of VoIP telephony and CCTV surveillance systems."
+                  data-ar="إدارة البيئات السحابية والأنظمة التشغيلية: إدارة منظومة (Microsoft 365)، وضمان استمرارية عمل أنظمة الهاتف الشبكي (VoIP) وأنظمة المراقبة (CCTV) دون انقطاع.">
+                <strong class="text-white">Cloud & Operational Systems Management:</strong> Administered the Microsoft 365 ecosystem and ensured uninterrupted operation of VoIP telephony and CCTV surveillance systems.
+              </li>
+              <li class="data-lang"
+                  data-en="Advanced Technical Support (Tier 2 / Tier 3): Led complex troubleshooting and resolution efforts, enhancing network performance through scheduled firmware updates and configuration optimization."
+                  data-ar="الدعم الفني المتقدم (Tier 2 / Tier 3): قيادة عمليات استكشاف الأخطاء المعقدة وإصلاحها، ورفع كفاءة الشبكة من خلال التحديثات الدورية للأنظمة الثابتة (Firmware) وتحسين إعدادات الأداء.">
+                <strong class="text-white">Advanced Technical Support (Tier 2 / Tier 3):</strong> Led complex troubleshooting and resolution efforts, enhancing network performance through scheduled firmware updates and configuration optimization.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 2: Adaptive TechSoft -->
+        <div class="relative rtl:pr-8 rtl:md:pr-10 ltr:pl-8 ltr:md:pl-10 group">
+          <div class="absolute rtl:right-1.5 rtl:md:right-2 ltr:left-1.5 ltr:md:left-2 top-2 w-3 h-3 rounded-full bg-cyber-blue group-hover:scale-125 transition-transform"></div>
+          <div class="p-6 sm:p-8 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-blue/50 transition-all space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyber-border pb-3">
+              <div>
+                <h3 class="text-xl font-bold text-white data-lang" data-en="Computer Systems Programmer & Developer" data-ar="مبرمج ومطور أنظمة حاسب آلي">Computer Systems Programmer & Developer</h3>
+                <p class="text-sm text-cyber-blue font-semibold mt-0.5 data-lang" data-en="Adaptive TechSoft" data-ar="أدابتيف تيك سوفت (Adaptive TechSoft)">Adaptive TechSoft</p>
+              </div>
+              <span class="text-xs px-3 py-1 rounded bg-cyber-blue/10 text-cyber-blue border border-cyber-blue/30 w-fit font-mono font-bold" dir="ltr">2008 – 2012</span>
+            </div>
+
+            <ul class="space-y-2.5 text-sm sm:text-base text-gray-300 leading-relaxed list-disc rtl:pr-5 ltr:pl-5 marker:text-cyber-blue">
+              <li class="data-lang"
+                  data-en="Integrated Oracle Application Development: Designed and built interactive user interfaces, screens, and enterprise reports using Oracle Developer Suite 6i (Forms & Reports)."
+                  data-ar="تطوير تطبيقات أوراكل المتكاملة: تصميم وبناء واجهات المستخدم التفاعلية والشاشات والتقارير المؤسسية باستخدام بيئة التطوير (Oracle Developer Suite 6i - Forms & Reports).">
+                <strong class="text-white">Integrated Oracle Application Development:</strong> Designed and built interactive user interfaces, screens, and enterprise reports using Oracle Developer Suite 6i (Forms & Reports).
+              </li>
+              <li class="data-lang"
+                  data-en="Database Engineering & Administration: Designed database schemas, constructed complex queries, and developed PL/SQL stored procedures, functions, and triggers on Oracle Database to ensure data integrity and high-speed processing."
+                  data-ar="هندسة وإدارة قواعد البيانات: تصميم الجداول، وبناء الاستعلامات المعقدة، وتطوير الإجراءات المخزنة والدوال والمشغلات (PL/SQL, Procedures, Functions, Triggers) على قواعد بيانات Oracle Database لضمان سلامة البيانات وسرعة المعالجة.">
+                <strong class="text-white">Database Engineering & Administration:</strong> Designed database schemas, constructed complex queries, and developed PL/SQL stored procedures, functions, and triggers on Oracle Database to ensure data integrity and high-speed processing.
+              </li>
+              <li class="data-lang"
+                  data-en="Custom Software Solutions: Analyzed business requirements to build tailored applications that accurately met clients' operational and financial needs."
+                  data-ar="تخصيص الحلول البرمجية: تحليل متطلبات العمل وبناء أنظمة وتطبيقات مخصصة تلبي احتياجات العملاء التشغيلية والمالية بدقة عالية.">
+                <strong class="text-white">Custom Software Solutions:</strong> Analyzed business requirements to build tailored applications that accurately met clients' operational and financial needs.
+              </li>
+              <li class="data-lang"
+                  data-en="Performance & Stability Optimization: Diagnosed software defects, executed database and query Performance Tuning, and refactored codebases within cross-functional development teams to improve system stability and scalability."
+                  data-ar="تحسين الأداء والاستقرار: تشخيص الأعطال البرمجية، وضبط أداء الاستعلامات وقواعد البيانات (Performance Tuning)، وإعادة هيكلة الأكواد لرفع استقرار الأنظمة وقابليتها للتوسع ضمن فرق التطوير.">
+                <strong class="text-white">Performance & Stability Optimization:</strong> Diagnosed software defects, executed database and query Performance Tuning, and refactored codebases within cross-functional development teams to improve system stability and scalability.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 03. Technical Stack Matrix -->
+    <section id="skills" class="space-y-8 scroll-mt-20">
+      <div class="flex items-center justify-between border-b border-cyber-border pb-3 flex-wrap gap-4">
+        <div class="flex items-center gap-3">
+          <i data-lucide="layers" class="w-6 h-6 text-cyber-green"></i>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-wide data-lang" data-en="Technical Stack" data-ar="الحزمة التقنية (Technical Stack)">Technical Stack</h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex items-center gap-2 text-xs font-mono overflow-x-auto pb-1">
+          <button onclick="filterSkills('all')" class="skill-tab active px-3 py-1.5 rounded bg-cyber-teal text-black font-bold transition-all data-lang" data-tab="all" data-en="All Stack" data-ar="الكل">All Stack</button>
+          <button onclick="filterSkills('network')" class="skill-tab px-3 py-1.5 rounded bg-cyber-card border border-cyber-border hover:border-cyber-teal text-gray-300 font-semibold transition-all data-lang" data-tab="network" data-en="Networking & Firewalls" data-ar="الشبكات والجدران النارية">Networking & Firewalls</button>
+          <button onclick="filterSkills('security')" class="skill-tab px-3 py-1.5 rounded bg-cyber-card border border-cyber-border hover:border-cyber-teal text-gray-300 font-semibold transition-all data-lang" data-tab="security" data-en="Cybersecurity" data-ar="الأمن السيبراني">Cybersecurity</button>
+          <button onclick="filterSkills('systems')" class="skill-tab px-3 py-1.5 rounded bg-cyber-card border border-cyber-border hover:border-cyber-teal text-gray-300 font-semibold transition-all data-lang" data-tab="systems" data-en="OS, Servers & Cloud" data-ar="الأنظمة والسحابة">OS, Servers & Cloud</button>
+          <button onclick="filterSkills('database')" class="skill-tab px-3 py-1.5 rounded bg-cyber-card border border-cyber-border hover:border-cyber-teal text-gray-300 font-semibold transition-all data-lang" data-tab="database" data-en="Databases & Dev" data-ar="قواعد البيانات">Databases & Dev</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="skills-grid">
+        
+        <!-- Stack 1: Networking & Firewalls -->
+        <div class="skill-card p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-teal transition-all space-y-3" data-cat="network">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-white text-base data-lang" data-en="Networking & Firewalls" data-ar="الشبكات والجدران النارية">Networking & Firewalls</span>
+            <span class="text-xs text-cyber-teal font-mono font-bold" dir="ltr">NET_INFRA</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs" dir="ltr">
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-cyber-teal">Cisco IOS</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-cyber-teal">Fortinet FortiGate</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-cyber-teal">MikroTik RouterOS</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-gray-200">VLANs</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-gray-200">IPsec/SSL VPN</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-gray-200">Routing & Switching</span>
+          </div>
+          <div class="w-full bg-cyber-border h-1.5 rounded-full overflow-hidden">
+            <div class="bg-cyber-teal h-full w-[96%]"></div>
+          </div>
+        </div>
+
+        <!-- Stack 2: Operating Systems & Servers -->
+        <div class="skill-card p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-blue transition-all space-y-3" data-cat="systems">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-white text-base data-lang" data-en="Operating Systems & Servers" data-ar="أنظمة التشغيل والخوادم">Operating Systems & Servers</span>
+            <span class="text-xs text-cyber-blue font-mono font-bold" dir="ltr">SYS_ADMIN</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs" dir="ltr">
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-cyber-blue">Windows Server</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-cyber-blue">Active Directory</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-gray-200">Group Policy (GPO)</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-gray-200">Linux Administration</span>
+          </div>
+          <div class="w-full bg-cyber-border h-1.5 rounded-full overflow-hidden">
+            <div class="bg-cyber-blue h-full w-[94%]"></div>
+          </div>
+        </div>
+
+        <!-- Stack 3: Cybersecurity Tools -->
+        <div class="skill-card p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-pink transition-all space-y-3" data-cat="security">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-white text-base data-lang" data-en="Cybersecurity Tools" data-ar="أدوات الأمن السيبراني">Cybersecurity Tools</span>
+            <span class="text-xs text-cyber-pink font-mono font-bold" dir="ltr">OFFSEC_TOOLS</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs" dir="ltr">
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-cyber-pink">Nessus</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-cyber-pink">Burp Suite (PortSwigger)</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-gray-200">Web App Security Tools</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-gray-200">TryHackMe Labs</span>
+          </div>
+          <div class="w-full bg-cyber-border h-1.5 rounded-full overflow-hidden">
+            <div class="bg-cyber-pink h-full w-[92%]"></div>
+          </div>
+        </div>
+
+        <!-- Stack 4: Databases & Development -->
+        <div class="skill-card p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-amber-400 transition-all space-y-3" data-cat="database">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-white text-base data-lang" data-en="Databases & Development" data-ar="قواعد البيانات والتطوير">Databases & Development</span>
+            <span class="text-xs text-amber-400 font-mono font-bold" dir="ltr">DB_DEV</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs" dir="ltr">
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-amber-400">Oracle Database</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-amber-400">Oracle Forms & Reports 6i</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-gray-200">PL/SQL</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-gray-200">SQL</span>
+          </div>
+          <div class="w-full bg-cyber-border h-1.5 rounded-full overflow-hidden">
+            <div class="bg-amber-400 h-full w-[90%]"></div>
+          </div>
+        </div>
+
+        <!-- Stack 5: Cloud & Auxiliary Systems -->
+        <div class="skill-card p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-green transition-all space-y-3 md:col-span-2 lg:col-span-2" data-cat="systems">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-white text-base data-lang" data-en="Cloud & Auxiliary Systems" data-ar="السحابة والأنظمة المساندة">Cloud & Auxiliary Systems</span>
+            <span class="text-xs text-cyber-green font-mono font-bold" dir="ltr">CLOUD_OPS</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs" dir="ltr">
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-cyber-green">Microsoft 365 Enterprise</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-cyber-green">Backup & Disaster Recovery Solutions</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-gray-200">VoIP Systems</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-gray-200">CCTV Infrastructure</span>
+            <span class="px-2 py-1 rounded bg-cyber-border/70 text-gray-200">ITIL 4 Service Governance</span>
+          </div>
+          <div class="w-full bg-cyber-border h-1.5 rounded-full overflow-hidden">
+            <div class="bg-cyber-green h-full w-[95%]"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 04. Professional & Academic Certifications -->
+    <section id="certifications" class="space-y-8 scroll-mt-20">
+      <div class="flex items-center justify-between border-b border-cyber-border pb-3 flex-wrap gap-2">
+        <div class="flex items-center gap-3">
+          <i data-lucide="award" class="w-6 h-6 text-cyber-teal"></i>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-wide data-lang" data-en="Professional & Academic Certifications" data-ar="الشهادات المهنية والأكاديمية">Professional & Academic Certifications</h2>
+        </div>
+        <span class="text-xs font-mono text-cyber-green bg-cyber-green/10 border border-cyber-green/30 px-2.5 py-1 rounded" dir="ltr">VERIFIED_CREDENTIALS</span>
+      </div>
+
+      <!-- Certifications Table -->
+      <div class="overflow-x-auto rounded-xl border border-cyber-border bg-cyber-card">
+        <table class="w-full text-sm text-left rtl:text-right ltr:text-left">
+          <thead class="bg-[#141824] text-xs uppercase font-mono text-cyber-teal border-b border-cyber-border">
+            <tr>
+              <th class="px-5 py-3.5 data-lang" data-en="Domain" data-ar="المجال">Domain</th>
+              <th class="px-5 py-3.5 data-lang" data-en="Certification" data-ar="الشهادة المهنية">Certification</th>
+              <th class="px-5 py-3.5 data-lang" data-en="Issuing Body" data-ar="الجهة المانحة">Issuing Body</th>
+              <th class="px-5 py-3.5 text-center data-lang" data-en="Status" data-ar="الحالة">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-cyber-border/60 text-gray-200">
+            <tr class="hover:bg-cyber-border/30 transition-colors">
+              <td class="px-5 py-3.5 text-cyber-pink font-medium data-lang" data-en="Cybersecurity & Penetration Testing" data-ar="الأمن السيبراني واختبار الاختراق">Cybersecurity & Penetration Testing</td>
+              <td class="px-5 py-3.5 font-bold text-white font-mono" dir="ltr">Certified Ethical Hacker (CEH)</td>
+              <td class="px-5 py-3.5 font-mono text-gray-300" dir="ltr">EC-Council</td>
+              <td class="px-5 py-3.5 text-center"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyber-green/10 text-cyber-green border border-cyber-green/30" dir="ltr">ACTIVE</span></td>
+            </tr>
+            <tr class="hover:bg-cyber-border/30 transition-colors">
+              <td class="px-5 py-3.5 text-cyber-pink font-medium data-lang" data-en="Cybersecurity & Penetration Testing" data-ar="الأمن السيبراني واختبار الاختراق">Cybersecurity & Penetration Testing</td>
+              <td class="px-5 py-3.5 font-bold text-white font-mono" dir="ltr">CompTIA PenTest+</td>
+              <td class="px-5 py-3.5 font-mono text-gray-300" dir="ltr">CompTIA</td>
+              <td class="px-5 py-3.5 text-center"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyber-green/10 text-cyber-green border border-cyber-green/30" dir="ltr">ACTIVE</span></td>
+            </tr>
+            <tr class="hover:bg-cyber-border/30 transition-colors">
+              <td class="px-5 py-3.5 text-cyber-pink font-medium data-lang" data-en="Cybersecurity & Penetration Testing" data-ar="الأمن السيبراني واختبار الاختراق">Cybersecurity & Penetration Testing</td>
+              <td class="px-5 py-3.5 font-bold text-white font-mono" dir="ltr">CompTIA CySA+ (Cybersecurity Analyst)</td>
+              <td class="px-5 py-3.5 font-mono text-gray-300" dir="ltr">CompTIA</td>
+              <td class="px-5 py-3.5 text-center"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyber-green/10 text-cyber-green border border-cyber-green/30" dir="ltr">ACTIVE</span></td>
+            </tr>
+            <tr class="hover:bg-cyber-border/30 transition-colors">
+              <td class="px-5 py-3.5 text-cyber-pink font-medium data-lang" data-en="Cybersecurity & Penetration Testing" data-ar="الأمن السيبراني واختبار الاختراق">Cybersecurity & Penetration Testing</td>
+              <td class="px-5 py-3.5 font-bold text-white font-mono" dir="ltr">CompTIA Security+</td>
+              <td class="px-5 py-3.5 font-mono text-gray-300" dir="ltr">CompTIA</td>
+              <td class="px-5 py-3.5 text-center"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyber-green/10 text-cyber-green border border-cyber-green/30" dir="ltr">ACTIVE</span></td>
+            </tr>
+            <tr class="hover:bg-cyber-border/30 transition-colors">
+              <td class="px-5 py-3.5 text-cyber-teal font-medium data-lang" data-en="Networking & Infrastructure" data-ar="الشبكات والبنية التحتية">Networking & Infrastructure</td>
+              <td class="px-5 py-3.5 font-bold text-white font-mono" dir="ltr">CompTIA Network+</td>
+              <td class="px-5 py-3.5 font-mono text-gray-300" dir="ltr">CompTIA</td>
+              <td class="px-5 py-3.5 text-center"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyber-green/10 text-cyber-green border border-cyber-green/30" dir="ltr">ACTIVE</span></td>
+            </tr>
+            <tr class="hover:bg-cyber-border/30 transition-colors">
+              <td class="px-5 py-3.5 text-cyber-teal font-medium data-lang" data-en="Networking & Infrastructure" data-ar="الشبكات والبنية التحتية">Networking & Infrastructure</td>
+              <td class="px-5 py-3.5 font-bold text-white font-mono" dir="ltr">CompTIA A+</td>
+              <td class="px-5 py-3.5 font-mono text-gray-300" dir="ltr">CompTIA</td>
+              <td class="px-5 py-3.5 text-center"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyber-green/10 text-cyber-green border border-cyber-green/30" dir="ltr">ACTIVE</span></td>
+            </tr>
+            <tr class="hover:bg-cyber-border/30 transition-colors">
+              <td class="px-5 py-3.5 text-amber-400 font-medium data-lang" data-en="IT Governance & Databases" data-ar="الحوكمة وقواعد البيانات">IT Governance & Databases</td>
+              <td class="px-5 py-3.5 font-bold text-white font-mono" dir="ltr">ITIL 4 Foundation</td>
+              <td class="px-5 py-3.5 font-mono text-gray-300" dir="ltr">PeopleCert</td>
+              <td class="px-5 py-3.5 text-center"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyber-green/10 text-cyber-green border border-cyber-green/30" dir="ltr">ACTIVE</span></td>
+            </tr>
+            <tr class="hover:bg-cyber-border/30 transition-colors">
+              <td class="px-5 py-3.5 text-amber-400 font-medium data-lang" data-en="IT Governance & Databases" data-ar="الحوكمة وقواعد البيانات">IT Governance & Databases</td>
+              <td class="px-5 py-3.5 font-bold text-white font-mono" dir="ltr">Oracle Database 10g Associate (OCA)</td>
+              <td class="px-5 py-3.5 font-mono text-gray-300" dir="ltr">Oracle</td>
+              <td class="px-5 py-3.5 text-center"><span class="px-2 py-0.5 rounded text-xs font-mono bg-cyber-green/10 text-cyber-green border border-cyber-green/30" dir="ltr">ACTIVE</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Advanced Certifications In Progress -->
+      <div class="p-6 rounded-xl bg-cyber-card border border-cyber-pink/40 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="flame" class="w-5 h-5 text-cyber-pink"></i>
+            <span class="data-lang" data-en="Advanced Certifications (In Progress)" data-ar="شهادات متقدمة قيد التحضير (In Progress)">Advanced Certifications (In Progress)</span>
+          </h3>
+          <span class="text-xs font-mono text-cyber-pink animate-pulse" dir="ltr">[LAB_TRAINING_ACTIVE]</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono" dir="ltr">
+          <div class="p-4 rounded-lg bg-[#0a0c14] border border-cyber-border hover:border-cyber-pink transition-all space-y-1">
+            <div class="text-xs text-cyber-pink font-bold">OffSec • Web Exploitation</div>
+            <div class="text-base font-extrabold text-white">OSWE</div>
+            <div class="text-xs text-gray-400">Offensive Security Web Expert</div>
+          </div>
+
+          <div class="p-4 rounded-lg bg-[#0a0c14] border border-cyber-border hover:border-cyber-pink transition-all space-y-1">
+            <div class="text-xs text-cyber-pink font-bold">OffSec • Web Attacks</div>
+            <div class="text-base font-extrabold text-white">OSWA</div>
+            <div class="text-xs text-gray-400">Offensive Security Web Attacks</div>
+          </div>
+
+          <div class="p-4 rounded-lg bg-[#0a0c14] border border-cyber-border hover:border-amber-400 transition-all space-y-1">
+            <div class="text-xs text-amber-400 font-bold">PortSwigger • Web Security</div>
+            <div class="text-base font-extrabold text-white">BSCP</div>
+            <div class="text-xs text-gray-400">Burp Suite Certified Practitioner</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Cybersecurity Initiatives, Thought Leadership & Memberships -->
+    <section id="initiatives" class="space-y-8 scroll-mt-20">
+      <div class="flex items-center gap-3 border-b border-cyber-border pb-3">
+        <i data-lucide="globe-2" class="w-6 h-6 text-cyber-blue"></i>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-wide data-lang" data-en="Cybersecurity Initiatives, Thought Leadership & Memberships" data-ar="المبادرات السيبرانية والقيادة الفكرية والعضويات">Cybersecurity Initiatives, Thought Leadership & Memberships</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Card 1: Media & Technical Recognition -->
+        <div class="p-6 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-blue transition-all flex flex-col justify-between space-y-4 group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-cyber-blue font-bold" dir="ltr">[INITIATIVE_01] THOUGHT LEADERSHIP</span>
+              <span class="w-2 h-2 rounded-full bg-cyber-blue"></span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-cyber-blue transition-colors data-lang" data-en="Media & Technical Recognition" data-ar="الظهور الإعلامي والتقدير التقني">
+              Media & Technical Recognition
+            </h3>
+            <p class="text-gray-300 text-sm leading-relaxed data-lang"
+               data-en="Contributed technical and cybersecurity content and analyses featured across prominent international news and technology platforms."
+               data-ar="المساهمة بمحتوى وتحليلات تقنية وأمنية تمت الإشارة إليها ونشرها عبر منصات إخبارية وتقنية عالمية بارزة.">
+              Contributed technical and cybersecurity content and analyses featured across prominent international news and technology platforms.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-cyber-border flex items-center justify-between font-mono text-xs" dir="ltr">
+            <span class="text-cyber-blue font-bold">GLOBAL TECH MEDIA</span>
+            <span class="text-cyber-muted">Security Analyst</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Hands-On Offensive Security -->
+        <div class="p-6 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-pink transition-all flex flex-col justify-between space-y-4 group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-cyber-pink font-bold" dir="ltr">[INITIATIVE_02] OFFENSIVE LABS</span>
+              <span class="w-2 h-2 rounded-full bg-cyber-pink"></span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-cyber-pink transition-colors data-lang" data-en="Hands-On Offensive Security" data-ar="الخبرة العملية في الأمن الهجومي">
+              Hands-On Offensive Security
+            </h3>
+            <p class="text-gray-300 text-sm leading-relaxed data-lang"
+               data-en="Conducted penetration testing simulations and vulnerability assessments in advanced lab environments to strengthen defensive readiness and secure web applications."
+               data-ar="تنفيذ عمليات محاكاة الاختراق وتقييم الثغرات في بيئات اختبار متقدمة لتعزيز الجاهزية الدفاعية وتأمين تطبيقات الويب.">
+              Conducted penetration testing simulations and vulnerability assessments in advanced lab environments to strengthen defensive readiness and secure web applications.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-cyber-border flex items-center justify-between font-mono text-xs" dir="ltr">
+            <span class="text-cyber-pink font-bold">PENTEST & VA</span>
+            <span class="text-cyber-muted">Burp Suite & Nessus</span>
+          </div>
+        </div>
+
+        <!-- Card 3: OWASP Dallas Chapter Membership -->
+        <div class="p-6 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-green transition-all flex flex-col justify-between space-y-4 group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono text-cyber-green font-bold" dir="ltr">[MEMBERSHIP_03] OWASP CHAPTER</span>
+              <span class="w-2 h-2 rounded-full bg-cyber-green"></span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-cyber-green transition-colors data-lang" data-en="Active Member – OWASP Dallas Chapter (2020)" data-ar="عضو نشط – OWASP Dallas Chapter (2020)">
+              Active Member – OWASP Dallas Chapter (2020)
+            </h3>
+            <p class="text-gray-300 text-sm leading-relaxed data-lang"
+               data-en="Actively participated in advanced web application security workshops and applied OWASP Top 10 standards in collaboration with leading cybersecurity professionals."
+               data-ar="المشاركة الفاعلة في ورش العمل المتقدمة لتأمين تطبيقات الويب وتطبيق معايير (OWASP Top 10) بالتعاون مع نخبة من خبراء الأمن السيبراني.">
+              Actively participated in advanced web application security workshops and applied OWASP Top 10 standards in collaboration with leading cybersecurity professionals.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-cyber-border flex items-center justify-between font-mono text-xs" dir="ltr">
+            <span class="text-cyber-green font-bold">OWASP TOP 10</span>
+            <span class="text-cyber-muted">Dallas Chapter • 2020</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 06. Volunteer Work & Community Contributions -->
+    <section id="volunteering" class="space-y-8 scroll-mt-20">
+      <div class="flex items-center justify-between border-b border-cyber-border pb-3 flex-wrap gap-2">
+        <div class="flex items-center gap-3">
+          <i data-lucide="heart-handshake" class="w-6 h-6 text-cyber-pink"></i>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-wide data-lang" data-en="Volunteer Work & Community Impact" data-ar="الأعمال التطوعية والمبادرات المجتمعية">Volunteer Work & Community Impact</h2>
+        </div>
+        <span class="text-xs font-mono text-cyber-pink bg-cyber-pink/10 border border-cyber-pink/30 px-2.5 py-1 rounded" dir="ltr">2017 – 2022 • 8 INITIATIVES</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        
+        <!-- Volunteer 1: 2022 -->
+        <div class="p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-teal transition-all flex flex-col justify-between space-y-3 group">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-cyber-teal/10 text-cyber-teal border border-cyber-teal/30 font-bold" dir="ltr">2022</span>
+              <i data-lucide="accessibility" class="w-4 h-4 text-cyber-teal"></i>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyber-teal transition-colors data-lang" 
+                data-en="Azem Association for Motor Disability (Aseer Region)" 
+                data-ar="جمعية عازم للإعاقة الحركية بمنطقة عسير">
+              Azem Association for Motor Disability (Aseer Region)
+            </h3>
+            <p class="text-xs text-gray-300 leading-relaxed data-lang"
+               data-en="Community volunteering and technical/organizational support for disability empowerment initiatives in the Aseer region."
+               data-ar="مشاركة تطوعية ودعم المبادرات المجتمعية وتمكين ذوي الإعاقة الحركية في منطقة عسير.">
+              Community volunteering and technical/organizational support for disability empowerment initiatives in the Aseer region.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-cyber-border text-[11px] font-mono text-cyber-muted" dir="ltr">ASEER • COMMUNITY</div>
+        </div>
+
+        <!-- Volunteer 2: 2020 -->
+        <div class="p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-pink transition-all flex flex-col justify-between space-y-3 group">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-cyber-pink/10 text-cyber-pink border border-cyber-pink/30 font-bold" dir="ltr">2020</span>
+              <i data-lucide="shield" class="w-4 h-4 text-cyber-pink"></i>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyber-pink transition-colors data-lang" 
+                data-en="Information Security & Cybersecurity Unit – King Khalid University" 
+                data-ar="وحدة أمن المعلومات والأمن السيبراني — جامعة الملك خالد">
+              Information Security & Cybersecurity Unit – King Khalid University
+            </h3>
+            <p class="text-xs text-gray-300 leading-relaxed data-lang"
+               data-en="Contributed specialized cybersecurity awareness, advisory, and information protection support."
+               data-ar="المساهمة التطوعية المتخصصة في التوعية بأمن المعلومات وتعزيز الحماية السيبرانية.">
+              Contributed specialized cybersecurity awareness, advisory, and information protection support.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-cyber-border text-[11px] font-mono text-cyber-muted" dir="ltr">KKU • CYBERSECURITY UNIT</div>
+        </div>
+
+        <!-- Volunteer 3: 2019 -->
+        <div class="p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-blue transition-all flex flex-col justify-between space-y-3 group">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-cyber-blue/10 text-cyber-blue border border-cyber-blue/30 font-bold" dir="ltr">2019</span>
+              <i data-lucide="cloud" class="w-4 h-4 text-cyber-blue"></i>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyber-blue transition-colors data-lang" 
+                data-en="Al-Bir Charity Association in Tendaha — Google Drive Secrets" 
+                data-ar="جمعية البر الخيرية بتندحة — أسرار قوقل درايف">
+              Al-Bir Charity Association in Tendaha — Google Drive Secrets
+            </h3>
+            <p class="text-xs text-gray-300 leading-relaxed data-lang"
+               data-en="Delivered a practical workshop on cloud productivity, file organization, and Google Drive collaboration."
+               data-ar="تقديم ورشة عمل تدريبية تطوعية حول أسرار قوقل درايف وإدارة الملفات السحابية بكفاءة.">
+              Delivered a practical workshop on cloud productivity, file organization, and Google Drive collaboration.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-cyber-border text-[11px] font-mono text-cyber-muted" dir="ltr">TECH WORKSHOP</div>
+        </div>
+
+        <!-- Volunteer 4: 2019 -->
+        <div class="p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-green transition-all flex flex-col justify-between space-y-3 group">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-cyber-green/10 text-cyber-green border border-cyber-green/30 font-bold" dir="ltr">2019</span>
+              <i data-lucide="presentation" class="w-4 h-4 text-cyber-green"></i>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyber-green transition-colors data-lang" 
+                data-en="Building the Successful Trainer (TOT Initiative)" 
+                data-ar="صناعة المدرب الناجح">
+              Building the Successful Trainer (TOT Initiative)
+            </h3>
+            <p class="text-xs text-gray-300 leading-relaxed data-lang"
+               data-en="Participated in training and capacity-building programs focused on effective instruction and public speaking."
+               data-ar="المشاركة في برامج إعداد وتأهيل المدربين وتطوير مهارات التدريب والعرض الفعال.">
+              Participated in training and capacity-building programs focused on effective instruction and public speaking.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-cyber-border text-[11px] font-mono text-cyber-muted" dir="ltr">TRAINING & TOT</div>
+        </div>
+
+        <!-- Volunteer 5: 2018 -->
+        <div class="p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-purple-400 transition-all flex flex-col justify-between space-y-3 group">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-purple-400/10 text-purple-400 border border-purple-400/30 font-bold" dir="ltr">2018</span>
+              <i data-lucide="camera" class="w-4 h-4 text-purple-400"></i>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-purple-400 transition-colors data-lang" 
+                data-en="Al-Bir Association in Abha — PR, Photographer & Graphic Designer" 
+                data-ar="جمعية البر بأبها — علاقات عامة ومصور فوتوغرافي ومصمم جرافيك">
+              Al-Bir Association in Abha — PR, Photographer & Graphic Designer
+            </h3>
+            <p class="text-xs text-gray-300 leading-relaxed data-lang"
+               data-en="Managed public relations media coverage, event photography, and visual graphic design for charitable initiatives."
+               data-ar="المساهمة في العلاقات العامة، والتصوير الفوتوغرافي، والتصميم الجرافيكي لتوثيق وإبراز المبادرات الخيرية.">
+              Managed public relations media coverage, event photography, and visual graphic design for charitable initiatives.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-cyber-border text-[11px] font-mono text-cyber-muted" dir="ltr">PR • MEDIA • DESIGN</div>
+        </div>
+
+        <!-- Volunteer 6: 2018 -->
+        <div class="p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-amber-400 transition-all flex flex-col justify-between space-y-3 group">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-amber-400/10 text-amber-400 border border-amber-400/30 font-bold" dir="ltr">2018</span>
+              <i data-lucide="landmark" class="w-4 h-4 text-amber-400"></i>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-amber-400 transition-colors data-lang" 
+                data-en="Saudi Commission for Tourism & National Heritage — Licensed Private Museums" 
+                data-ar="الهيئة العامة للسياحة والتراث الوطني لأصحاب المتاحف الخاصة المرخصة">
+              Saudi Commission for Tourism & National Heritage — Licensed Private Museums
+            </h3>
+            <p class="text-xs text-gray-300 leading-relaxed data-lang"
+               data-en="Volunteered in programs supporting licensed private museum owners and cultural heritage preservation."
+               data-ar="مشاركة تطوعية لدعم أصحاب المتاحف الخاصة المرخصة وتعزيز مبادرات التراث الوطني.">
+              Volunteered in programs supporting licensed private museum owners and cultural heritage preservation.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-cyber-border text-[11px] font-mono text-cyber-muted" dir="ltr">HERITAGE & TOURISM</div>
+        </div>
+
+        <!-- Volunteer 7: 2017 -->
+        <div class="p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-blue transition-all flex flex-col justify-between space-y-3 group">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-cyber-blue/10 text-cyber-blue border border-cyber-blue/30 font-bold" dir="ltr">2017</span>
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-cyber-blue"></i>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyber-blue transition-colors data-lang" 
+                data-en="Quality Management System ISO 9001:2015" 
+                data-ar="إدارة الجودة الأيزو 9001:2015">
+              Quality Management System ISO 9001:2015
+            </h3>
+            <p class="text-xs text-gray-300 leading-relaxed data-lang"
+               data-en="Contributed to organizational quality assurance and ISO 9001:2015 standards implementation."
+               data-ar="المساهمة التطوعية في تطبيق معايير إدارة الجودة الشاملة وفق مواصفة الأيزو 9001:2015.">
+              Contributed to organizational quality assurance and ISO 9001:2015 standards implementation.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-cyber-border text-[11px] font-mono text-cyber-muted" dir="ltr">ISO 9001:2015</div>
+        </div>
+
+        <!-- Volunteer 8: 2017 -->
+        <div class="p-5 rounded-xl bg-cyber-card border border-cyber-border hover:border-cyber-green transition-all flex flex-col justify-between space-y-3 group">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-cyber-green/10 text-cyber-green border border-cyber-green/30 font-bold" dir="ltr">2017</span>
+              <i data-lucide="trees" class="w-4 h-4 text-cyber-green"></i>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyber-green transition-colors data-lang" 
+                data-en="Aseer Municipality — 'Aseer Ajmal' Campaign" 
+                data-ar="أمانة منطقة عسير — حملة عسير أجمل">
+              Aseer Municipality — 'Aseer Ajmal' Campaign
+            </h3>
+            <p class="text-xs text-gray-300 leading-relaxed data-lang"
+               data-en="Participated in the regional civic and environmental beautification campaign led by Aseer Municipality."
+               data-ar="المشاركة الفاعلة في الحملة التطوعية المجتمعية (عسير أجمل) التابعة لأمانة منطقة عسير.">
+              Participated in the regional civic and environmental beautification campaign led by Aseer Municipality.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-cyber-border text-[11px] font-mono text-cyber-muted" dir="ltr">ASEER MUNICIPALITY</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 07. Interactive Cyber Terminal Simulator -->
+    <section id="terminal" class="space-y-6 scroll-mt-20">
+      <div class="flex items-center justify-between border-b border-cyber-border pb-3">
+        <div class="flex items-center gap-3">
+          <i data-lucide="terminal" class="w-6 h-6 text-cyber-teal"></i>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-wide data-lang" data-en="Interactive Cyber Terminal Simulator" data-ar="شاشة الأوامر التفاعلية (CLI)">Interactive Cyber Terminal Simulator</h2>
+        </div>
+        <span class="text-xs text-cyber-muted font-mono hidden sm:inline" dir="ltr">Type <span class="text-cyber-teal font-bold">help</span> to explore</span>
+      </div>
+
+      <!-- Terminal Window Box -->
+      <div class="rounded-xl border border-cyber-border bg-cyber-card/90 overflow-hidden shadow-2xl scanline font-mono" dir="ltr">
+        
+        <!-- TitleBar -->
+        <div class="bg-[#141824] px-4 py-2.5 border-b border-cyber-border flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+            <span class="text-xs text-gray-400 ml-2">adel@sec-infra:~ (zsh)</span>
+          </div>
+          <div class="text-xs text-cyber-teal font-bold">CLI v3.2.0</div>
+        </div>
+
+        <!-- Output Area -->
+        <div id="terminal-body" class="p-4 sm:p-6 text-xs sm:text-sm h-80 overflow-y-auto space-y-3 text-gray-300 text-left">
+          <div>
+            <p class="text-cyber-green font-bold">Welcome to Adel Awad Alasmari's Network & Offensive Security Console.</p>
+            <p class="text-cyber-muted">Type <span class="text-cyber-teal font-bold">help</span> for a list of available commands (whoami, certs, stack, experience, initiatives, volunteer, contact, matrix, clear).</p>
+          </div>
+        </div>
+
+        <!-- Input Row -->
+        <div class="p-3 bg-[#0d101a] border-t border-cyber-border flex items-center gap-2">
+          <span class="text-cyber-green font-bold text-sm">adel@sec-infra:~$</span>
+          <input type="text" id="cli-input" placeholder="type command here (e.g. help, certs, volunteer)..." class="bg-transparent border-none outline-none text-cyber-teal flex-1 text-sm placeholder:text-gray-600 font-mono" autocomplete="off" onkeydown="handleCliKey(event)">
+          <button onclick="submitCliCommand()" class="text-xs px-3 py-1 rounded bg-cyber-teal text-black font-bold">Run</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. Contact & Ping Diagnostic -->
+    <section id="contact" class="space-y-8 scroll-mt-20">
+      <div class="flex items-center gap-3 border-b border-cyber-border pb-3">
+        <i data-lucide="send" class="w-6 h-6 text-cyber-pink"></i>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-wide data-lang" data-en="Connect & Dispatch" data-ar="التواصل والرسائل المباشرة">Connect & Dispatch</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Contact Info & Ping Diagnostic -->
+        <div class="space-y-6">
+          <p class="text-gray-300 text-sm sm:text-base leading-relaxed data-lang"
+             data-en="Available for senior network & infrastructure leadership roles, cybersecurity assessments, penetration testing engagements, and enterprise architecture consultations in Abha and across Saudi Arabia."
+             data-ar="متاح للفرص القيادية والهندسية في مجال الشبكات والبنية التحتية، وتقييم الثغرات واختبار الاختراق، والاستشارات التقنية والأمنية في أبها وجميع أنحاء المملكة العربية السعودية.">
+            Available for senior network & infrastructure leadership roles, cybersecurity assessments, penetration testing engagements, and enterprise architecture consultations in Abha and across Saudi Arabia.
+          </p>
+
+          <div class="space-y-3">
+            <!-- Phone -->
+            <div class="p-4 rounded-lg bg-cyber-card border border-cyber-border flex items-center justify-between hover:border-cyber-green transition-all">
+              <div class="flex items-center gap-3">
+                <i data-lucide="phone" class="w-5 h-5 text-cyber-green"></i>
+                <div>
+                  <div class="text-xs text-cyber-muted font-mono data-lang" data-en="Direct Mobile" data-ar="رقم الجوال المباشر">Direct Mobile</div>
+                  <div class="text-sm font-bold text-white font-mono" dir="ltr">0501515131</div>
+                </div>
+              </div>
+              <button onclick="copyToClipboard('0501515131')" class="text-xs px-2.5 py-1 rounded bg-cyber-border hover:bg-cyber-green hover:text-black transition-all font-mono">Copy</button>
+            </div>
+
+            <!-- Email -->
+            <div class="p-4 rounded-lg bg-cyber-card border border-cyber-border flex items-center justify-between hover:border-cyber-teal transition-all">
+              <div class="flex items-center gap-3">
+                <i data-lucide="mail" class="w-5 h-5 text-cyber-teal"></i>
+                <div>
+                  <div class="text-xs text-cyber-muted font-mono data-lang" data-en="Direct Email" data-ar="البريد الإلكتروني">Direct Email</div>
+                  <div class="text-sm font-bold text-white font-mono" dir="ltr">eng.adelsec@gmail.com</div>
+                </div>
+              </div>
+              <button onclick="copyToClipboard('eng.adelsec@gmail.com')" class="text-xs px-2.5 py-1 rounded bg-cyber-border hover:bg-cyber-teal hover:text-black transition-all font-mono">Copy</button>
+            </div>
+
+            <!-- Location -->
+            <div class="p-4 rounded-lg bg-cyber-card border border-cyber-border flex items-center justify-between hover:border-cyber-pink transition-all">
+              <div class="flex items-center gap-3">
+                <i data-lucide="map-pin" class="w-5 h-5 text-cyber-pink"></i>
+                <div>
+                  <div class="text-xs text-cyber-muted font-mono data-lang" data-en="Location" data-ar="الموقع الجغرافي">Location</div>
+                  <div class="text-sm font-bold text-white data-lang" data-en="Abha, Saudi Arabia" data-ar="أبها، المملكة العربية السعودية">Abha, Saudi Arabia</div>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-cyber-pink" dir="ltr">ABHA • KSA</span>
+            </div>
+            <!-- GitHub -->
+            <a href="https://github.com/cy3del" target="_blank" rel="noopener noreferrer" class="p-4 rounded-lg bg-cyber-card border border-cyber-border flex items-center justify-between hover:border-cyber-blue transition-all group">
+              <div class="flex items-center gap-3">
+                <i data-lucide="github" class="w-5 h-5 text-cyber-blue"></i>
+                <div>
+                  <div class="text-xs text-cyber-muted font-mono data-lang" data-en="GitHub Profile" data-ar="حساب جيت هب">GitHub Profile</div>
+                  <div class="text-sm font-bold text-white font-mono group-hover:text-cyber-blue transition-colors" dir="ltr">github.com/cy3del</div>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-cyber-blue" dir="ltr">@cy3del</span>
+            </a>
+          </div>
+
+          <!-- Network Ping Tester -->
+          <div class="p-4 rounded-lg bg-cyber-card border border-cyber-border space-y-3 font-mono" dir="ltr">
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-cyber-green font-bold">// INFRASTRUCTURE PING TEST</span>
+              <span id="ping-target" class="text-gray-400">Target: abha-core-gw.ksa</span>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="runPingSim()" class="w-full py-2 rounded bg-cyber-border hover:bg-cyber-teal hover:text-black transition-all text-xs font-bold text-cyber-teal">
+                [ RUN DIAGNOSTIC PING ]
+              </button>
+            </div>
+            <div id="ping-result" class="text-xs text-gray-400 hidden p-2.5 rounded bg-[#0a0c14] border border-cyber-border text-left">
+              <!-- JS Ping Output -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Encrypted Message Form -->
+        <div class="p-6 sm:p-8 rounded-xl bg-cyber-card border border-cyber-border space-y-4">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="message-square" class="w-4 h-4 text-cyber-teal"></i>
+            <span class="data-lang" data-en="Send Encrypted Message" data-ar="إرسال رسالة مباشرة">Send Encrypted Message</span>
+          </h3>
+
+          <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-mono text-cyber-muted mb-1 data-lang" data-en="SENDER_NAME" data-ar="اسم المرسل">SENDER_NAME</label>
+              <input type="text" required placeholder="e.g. Abdullah / الاسم الكريم" class="w-full px-3 py-2 rounded bg-[#090b12] border border-cyber-border focus:border-cyber-teal outline-none text-white text-sm">
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono text-cyber-muted mb-1 data-lang" data-en="CONTACT_EMAIL" data-ar="البريد الإلكتروني">CONTACT_EMAIL</label>
+              <input type="email" required placeholder="name@company.com" dir="ltr" class="w-full px-3 py-2 rounded bg-[#090b12] border border-cyber-border focus:border-cyber-teal outline-none text-white text-sm">
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono text-cyber-muted mb-1 data-lang" data-en="PAYLOAD_MESSAGE" data-ar="نص الرسالة">PAYLOAD_MESSAGE</label>
+              <textarea rows="4" required placeholder="Details about your project, security assessment, or network inquiry..." class="w-full px-3 py-2 rounded bg-[#090b12] border border-cyber-border focus:border-cyber-teal outline-none text-white text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 rounded bg-gradient-to-r from-cyber-teal to-cyber-blue text-black font-bold text-sm hover:opacity-90 transition-all flex items-center justify-center gap-2 font-mono">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span class="data-lang" data-en="DISPATCH PAYLOAD" data-ar="إرسال الرسالة">DISPATCH PAYLOAD</span>
+            </button>
+          </form>
+
+          <div id="form-toast" class="hidden p-3 rounded bg-cyber-green/10 border border-cyber-green text-cyber-green text-xs font-mono text-center">
+            ✔ Message dispatched successfully! Adel will reply shortly.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-cyber-border bg-cyber-bg/90 py-8 mt-20 font-mono">
+    <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
+      <p class="text-xs text-cyber-muted">
+        <span class="data-lang" data-en="Designed & Engineered for" data-ar="تصميم وهندسة البورتفوليو —">Designed & Engineered for</span>
+        <span class="text-cyber-teal font-bold data-lang" data-en="Adel Awad Alasmari" data-ar="عادل عوض الأسمري">Adel Awad Alasmari</span>
+      </p>
+      <p class="text-[11px] text-gray-500" dir="ltr">
+        Senior Network & Infrastructure Engineer • Cybersecurity & Penetration Testing Specialist • Abha, Saudi Arabia
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // 1. Typography Style Customizer Controller
+    function changeFontPreset(preset) {
+      document.body.classList.remove('font-preset-cyberpunk', 'font-preset-modern', 'font-preset-classic');
+      document.body.classList.add(`font-preset-${preset}`);
+
+      document.getElementById('check-cyberpunk').classList.add('hidden');
+      document.getElementById('check-modern').classList.add('hidden');
+      document.getElementById('check-classic').classList.add('hidden');
+      document.getElementById(`check-${preset}`).classList.remove('hidden');
+
+      const labelEl = document.getElementById('font-current-name');
+      if (preset === 'cyberpunk') labelEl.innerText = 'Jakarta + JetBrains';
+      if (preset === 'modern') labelEl.innerText = 'Inter + Fira Code';
+      if (preset === 'classic') labelEl.innerText = 'Tajawal + JetBrains';
+    }
+
+    // 2. Language Toggle (EN <-> AR)
+    let currentLang = 'en';
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+      document.getElementById('lang-label').innerText = currentLang === 'en' ? 'AR' : 'EN';
+
+      const elements = document.querySelectorAll('.data-lang');
+      elements.forEach(el => {
+        const text = el.getAttribute(`data-${currentLang}`);
+        if (text) el.innerText = text;
+      });
+    }
+
+    // 3. Mobile Navigation Menu Toggle
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // 4. Typing Loop Effect
+    const words = ["whoami", "senior_network_engineer", "penetration_tester", "ceh_pentest_cysa_certified"];
+    let i = 0;
+    let timer;
+
+    function typingLoop() {
+      const target = document.getElementById("typing-text");
+      if(!target) return;
+      let word = words[i].split("");
+      var loopTyping = function() {
+        if (word.length > 0) {
+          target.innerHTML += word.shift();
+        } else {
+          setTimeout(deletingLoop, 2000);
+          return false;
+        }
+        timer = setTimeout(loopTyping, 95);
+      };
+      loopTyping();
+    }
+
+    function deletingLoop() {
+      const target = document.getElementById("typing-text");
+      let word = target.innerHTML.split("");
+      var loopDeleting = function() {
+        if (word.length > 0) {
+          word.pop();
+          target.innerHTML = word.join("");
+        } else {
+          i = (words.length > (i + 1)) ? i + 1 : 0;
+          typingLoop();
+          return false;
+        }
+        timer = setTimeout(loopDeleting, 45);
+      };
+      loopDeleting();
+    }
+    typingLoop();
+
+    // 5. Skills Category Filter
+    function filterSkills(category) {
+      const cards = document.querySelectorAll('.skill-card');
+      const tabs = document.querySelectorAll('.skill-tab');
+
+      tabs.forEach(tab => {
+        if (tab.getAttribute('data-tab') === category) {
+          tab.classList.add('bg-cyber-teal', 'text-black', 'font-bold');
+          tab.classList.remove('bg-cyber-card', 'text-gray-300');
+        } else {
+          tab.classList.remove('bg-cyber-teal', 'text-black', 'font-bold');
+          tab.classList.add('bg-cyber-card', 'text-gray-300');
+        }
+      });
+
+      cards.forEach(card => {
+        card.style.display = (category === 'all' || card.getAttribute('data-cat') === category) ? 'block' : 'none';
+      });
+    }
+
+    // 6. CLI Command Processing
+    function handleCliKey(e) {
+      if (e.key === 'Enter') submitCliCommand();
+    }
+
+    function submitCliCommand() {
+      const input = document.getElementById('cli-input');
+      const body = document.getElementById('terminal-body');
+      const cmd = input.value.trim().toLowerCase();
+
+      if(!cmd) return;
+
+      const cmdLine = document.createElement('div');
+      cmdLine.innerHTML = `<span class="text-cyber-green">adel@sec-infra:~$</span> <span class="text-white">${input.value}</span>`;
+      body.appendChild(cmdLine);
+
+      const response = document.createElement('div');
+      response.className = "text-gray-300 pl-3 border-l-2 border-cyber-teal/40 my-1.5 space-y-1";
+
+      switch(cmd) {
+        case 'help':
+          response.innerHTML = `
+            <p class="text-cyber-teal font-bold">Available System Commands:</p>
+            <p><span class="text-cyber-green">whoami</span> - Display profile summary</p>
+            <p><span class="text-cyber-green">certs</span> - List active & in-progress certifications</p>
+            <p><span class="text-cyber-green">stack</span> - Display full technical stack</p>
+            <p><span class="text-cyber-green">experience</span> - Show career timeline</p>
+            <p><span class="text-cyber-green">initiatives</span> - Show thought leadership & OWASP membership</p>
+            <p><span class="text-cyber-green">volunteer</span> - Show volunteer work & community impact (2017–2022)</p>
+            <p><span class="text-cyber-green">contact</span> - Display phone, email & location</p>
+            <p><span class="text-cyber-green">matrix</span> - Toggle cyberpunk digital rain effect</p>
+            <p><span class="text-cyber-green">clear</span> - Clear terminal output</p>
+          `;
+          break;
+        case 'whoami':
+          response.innerHTML = `<p class="text-cyber-teal font-bold">Adel Awad Alasmari</p><p>Senior Network & Infrastructure Engineer | Cybersecurity & Penetration Testing Specialist (10+ Years Experience) — Abha, Saudi Arabia.</p>`;
+          break;
+        case 'certs':
+          response.innerHTML = `
+            <p class="text-cyber-teal font-bold">[ACTIVE CERTIFICATIONS]</p>
+            <p>• Certified Ethical Hacker (CEH) - EC-Council</p>
+            <p>• CompTIA PenTest+ | CySA+ | Security+ | Network+ | A+</p>
+            <p>• ITIL 4 Foundation (PeopleCert) | Oracle Database 10g Associate (OCA)</p>
+            <p class="text-cyber-pink font-bold mt-1">[IN PROGRESS]</p>
+            <p>• OSWE (OffSec) | OSWA (OffSec) | BSCP (PortSwigger)</p>
+          `;
+          break;
+        case 'stack':
+          response.innerHTML = `
+            <p><span class="text-cyber-teal">Networking:</span> Cisco IOS, Fortinet FortiGate, MikroTik RouterOS, VLANs, IPsec/SSL VPN, Routing & Switching</p>
+            <p><span class="text-cyber-blue">OS & Servers:</span> Windows Server, Active Directory, Group Policy (GPO), Linux Administration</p>
+            <p><span class="text-cyber-pink">Security:</span> Nessus, Burp Suite (PortSwigger), Web Application Security Tools, TryHackMe Labs</p>
+            <p><span class="text-amber-400">Databases & Dev:</span> Oracle Database, Oracle Forms & Reports 6i, PL/SQL, SQL</p>
+            <p><span class="text-cyber-green">Cloud & Aux:</span> Microsoft 365 Enterprise, Backup & DR Solutions, VoIP Systems, CCTV Infrastructure</p>
+          `;
+          break;
+        case 'experience':
+          response.innerHTML = `
+            <p>• <span class="text-cyber-teal font-bold">[2024 – 2026]</span> Network & IT Infrastructure Engineer @ Afaq Saher Contracting Est. — Khamis Mushait Municipality (Digital Transformation & IT Dept.)</p>
+            <p>• <span class="text-cyber-blue font-bold">[2008 – 2012]</span> Computer Systems Programmer & Developer @ Adaptive TechSoft</p>
+          `;
+          break;
+        case 'initiatives':
+          response.innerHTML = `
+            <p>• Media & Technical Recognition: Featured technical & cybersecurity analyses across international platforms</p>
+            <p>• Hands-On Offensive Security: Penetration testing simulations & vulnerability assessments in advanced labs</p>
+            <p>• Active Member – OWASP Dallas Chapter (2020): Web app security workshops & OWASP Top 10</p>
+          `;
+          break;
+        case 'volunteer':
+        case 'volunteering':
+          response.innerHTML = `
+            <p class="text-cyber-pink font-bold">[VOLUNTEER WORK & COMMUNITY IMPACT]</p>
+            <p>• [2022] Azem Association for Motor Disability (Aseer Region)</p>
+            <p>• [2020] Information Security & Cybersecurity Unit – King Khalid University</p>
+            <p>• [2019] Al-Bir Charity Association in Tendaha (Google Drive Secrets Workshop)</p>
+            <p>• [2019] Building the Successful Trainer (TOT)</p>
+            <p>• [2018] Al-Bir Association in Abha (PR, Photographer & Graphic Designer)</p>
+            <p>• [2018] Saudi Commission for Tourism & National Heritage (Licensed Private Museums)</p>
+            <p>• [2017] Quality Management System ISO 9001:2015</p>
+            <p>• [2017] Aseer Municipality ('Aseer Ajmal' Campaign)</p>
+          `;
+          break;
+        case 'contact':
+          response.innerHTML = `<p class="text-cyber-teal">Mobile: 0501515131<br>Email: eng.adelsec@gmail.com<br>GitHub: https://github.com/cy3del<br>Location: Abha, Saudi Arabia</p>`;
+          break;
+        case 'matrix':
+          toggleMatrixEffect();
+          response.innerHTML = `<p class="text-cyber-green">Matrix Canvas Rain Effect Toggled!</p>`;
+          break;
+        case 'clear':
+          body.innerHTML = '';
+          input.value = '';
+          return;
+        default:
+          response.innerHTML = `<p class="text-red-400">Command not recognized: '${cmd}'. Type 'help' for options.</p>`;
+      }
+
+      body.appendChild(response);
+      input.value = '';
+      body.scrollTop = body.scrollHeight;
+    }
+
+    // 7. Canvas Matrix Rain
+    let matrixInterval = null;
+    function toggleMatrixEffect() {
+      const canvas = document.getElementById('matrix-canvas');
+      if (canvas.style.display === 'block') {
+        canvas.style.display = 'none';
+        clearInterval(matrixInterval);
+      } else {
+        canvas.style.display = 'block';
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = "01ADELSEC10CEHPENTESTOSWEFORTIGATECISCO";
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+          ctx.fillStyle = "rgba(8, 9, 14, 0.08)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#00f2fe";
+          ctx.font = fontSize + "px monospace";
+
+          for (let i = 0; i < drops.length; i++) {
+            const text = chars.charAt(Math.floor(Math.random() * chars.length));
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+              drops[i] = 0;
+            }
+            drops[i]++;
+          }
+        }
+        matrixInterval = setInterval(drawMatrix, 33);
+      }
+    }
+
+    // 8. Clipboard Helper
+    function copyToClipboard(text) {
+      const tempInput = document.createElement("input");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      alert("Copied to clipboard: " + text);
+    }
+
+    // 9. Ping Diagnostic Helper
+    function runPingSim() {
+      const res = document.getElementById('ping-result');
+      res.classList.remove('hidden');
+      res.innerHTML = `PING abha-core-gw.ksa (10.10.10.1): 56 data bytes<br>
+<span class="text-cyber-green">64 bytes from 10.10.10.1: icmp_seq=0 ttl=64 time=4.1 ms</span><br>
+<span class="text-cyber-green">64 bytes from 10.10.10.1: icmp_seq=1 ttl=64 time=3.8 ms</span><br>
+--- abha-core-gw.ksa ping statistics --- 0% packet loss, RTT avg = 3.9ms`;
+    }
+
+    // 10. Form Dispatch Handler
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const toast = document.getElementById('form-toast');
+      toast.classList.remove('hidden');
+      document.getElementById('contact-form').reset();
+      setTimeout(() => toast.classList.add('hidden'), 5000);
+    }
+
+    // 11. Print / Save as PDF Resume
+    function downloadCV() {
+      window.print();
+    }
+  </script>
+</body>
+</html>
